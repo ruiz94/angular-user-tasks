@@ -1,0 +1,23 @@
+<section id="tasks">
+  <header>
+    <h2>{{ name() }}'s Tasks</h2>
+    <menu>
+      <button (click)="activeSectionAddTask()">Add Task</button>
+    </menu>
+
+  </header>
+  @if(isAddTaskActive()){
+    <app-add-task (close)="closeAddTaskSection()" [userID]="userId()"/>
+  }
+  <ul>
+    @if(selectedUserTasks.length){
+      @for(task of selectedUserTasks; track task.id){
+        <li>
+          <app-task [task]="task"/>
+        </li>
+      }
+    } @else {
+      <h3>No tasks found. Add new task</h3>
+    }
+  </ul>
+</section>
